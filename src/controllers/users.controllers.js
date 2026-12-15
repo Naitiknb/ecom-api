@@ -55,10 +55,11 @@ export const getUserById = async (req, res) => {
 export const registerUser = async (req, res) => {
     try {
         const { name, email, password, phone } = req.body;
+        const hashedPassword = await bcrypt.hash(password, 12);
         const user = await User.create({
             name,
             email,
-            password,
+            password: hashedPassword,
             phone,
             role: "user",
         });

@@ -1,7 +1,8 @@
 import express from "express";
 import connectDB from "./src/config/db.js"
 import userRoutes from "./src/routes/users.routes.js"
-
+import productRoutes from "./src/routes/product.routes.js"
+import categoryRoutes from "./src/routes/category.routes.js";
 
 
 const app = express();
@@ -10,8 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 const PORT = process.env.PORT || 3000
 
 
-connectDB();
-console.log("Mongo URI:", process.env.MONGO_URI);
+
 
 app.get("/", (req, res) => {
     res.send('hello from express')
@@ -19,7 +19,20 @@ app.get("/", (req, res) => {
 
 
 app.use("/api/users", userRoutes);
+app.use("/api/products", productRoutes)
+app.use("/api/categories", categoryRoutes);
 
-app.listen(PORT, () => {
-    console.log(`server is listining on ${PORT}`)
-})
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Database connection failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
