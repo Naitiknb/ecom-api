@@ -13,14 +13,14 @@ const productSchema = new mongoose.Schema({
         required: true,
         index: true,
     },
-    brand: { type: String, require: true },
+    brand: { type: String, required: true },
     ratings: {
         type: Number,
         default: 0,
         min: 0,
         max: 5,
     },
-    isActive: { type: Boolean, require: true }
+    isActive: { type: Boolean, required: true }
 })
 
 const Product = mongoose.model('product', productSchema)

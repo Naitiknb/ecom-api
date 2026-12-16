@@ -1,4 +1,5 @@
-import jwt from "jsonwebtoken";
+import jwt from 'jsonwebtoken';
+
 
 
 export const middleware = async (req, res, next) => {

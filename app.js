@@ -1,26 +1,34 @@
+import "dotenv/config";
 import express from "express";
 import connectDB from "#config/db.js";
-import userRoutes from "#routes/admin/users.route.js";
-import productRoutes from "#routes/admin/product.routes.js";
-import categoryRoutes from "#routes/admin/category.routes.js";
+
+// Admin Routes
+import adminUserRoutes from "#routes/admin/users.route.js";
+import adminProductRoutes from "#routes/admin/product.routes.js";
+import adminCategoryRoutes from "#routes/admin/category.routes.js";
+
+// Client (Storefront) Routes
+
+import clientUserRoutes from "#routes/client/users.route.js";
 
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-const PORT = process.env.PORT || 3000
 
-
-
+const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
-    res.send('hello from express')
-})
+    res.send("hello from express");
+});
 
+// Mount Admin APIs (/api/admin/...)
+app.use("/api/admin/users", adminUserRoutes);
+app.use("/api/admin/products", adminProductRoutes);
+app.use("/api/admin/categories", adminCategoryRoutes);
 
-app.use("/api/users", userRoutes);
-app.use("/api/products", productRoutes)
-app.use("/api/categories", categoryRoutes);
+// Mount Client APIs (/api/client/...)
+app.use("/api/client/user", clientUserRoutes);
 
 const startServer = async () => {
     try {

@@ -1,5 +1,6 @@
 import e from "express";
-import { registerUser } from "#controllers/users.controllers.js";
+import { registerUser, getMyProfile, updateMyProfile, updatePassword } from "#controllers/client/users.controllers.js";
+import { middleware } from "../../../middleware.js"
 
 
 
@@ -7,6 +8,9 @@ const router = e.Router();
 
 
 router.post("/register", registerUser);
+router.post("/myProfile", getMyProfile)
+router.patch("/update-profile", middleware, updateMyProfile)
+router.patch("/change-password", middleware, updatePassword);
 
 
 export default router;
