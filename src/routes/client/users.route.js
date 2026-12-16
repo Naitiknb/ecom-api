@@ -8,7 +8,7 @@ const router = e.Router();
 
 
 router.post("/register", registerUser);
-router.post("/myProfile", getMyProfile)
+router.get("/myProfile", middleware, getMyProfile)
 router.patch("/update-profile", middleware, updateMyProfile)
 router.patch("/change-password", middleware, updatePassword);
 

@@ -6,7 +6,6 @@ const categorySchema = new mongoose.Schema({
         type: String, required: true, trim: true,
         unique: true,
     },
-    Category: { type: mongoose.Schema.Types.ObjectId, ref: "category", required: true, },
     description: {
         type: String, required: true, trim: true,
         default: "",

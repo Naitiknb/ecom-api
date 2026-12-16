@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import User from "../../models/users.model.js";
+import bcrypt from "bcryptjs";
 
 // user get profile 
 export const getMyProfile = async (req, res) => {
@@ -51,7 +52,7 @@ export const registerUser = async (req, res) => {
     }
 }
 
-
+//update profile
 export const updateMyProfile = async (req, res) => {
     try {
         const userId = req.user.id;
@@ -119,7 +120,7 @@ export const updateMyProfile = async (req, res) => {
 };
 
 
-
+//update password
 export const updatePassword = async (req, res) => {
 
 

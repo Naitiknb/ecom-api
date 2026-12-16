@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
-import User from "../../models/users.model";
+import User from "../../models/users.model.js";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
 
 
 
@@ -19,7 +20,7 @@ export const login = async (req, res) => {
             })
         }
 
-        const isPasswordCorrect = await bcrypt.compare(password, User.password)
+        const isPasswordCorrect = await bcrypt.compare(password, user.password)
 
         if (!isPasswordCorrect) {
             return res.status(401).json({

@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import connectDB from "#config/db.js";
+import cookieParser from "cookie-parser";
 
 // Admin Routes
 import adminUserRoutes from "#routes/admin/users.route.js";
@@ -10,11 +11,14 @@ import adminCategoryRoutes from "#routes/admin/category.routes.js";
 // Client (Storefront) Routes
 
 import clientUserRoutes from "#routes/client/users.route.js";
+import auth from "#routes/client/auth.route.js"
+import { getProduct } from "#controllers/client/product.controller.js";
 
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 const PORT = process.env.PORT || 3000;
 
@@ -25,10 +29,12 @@ app.get("/", (req, res) => {
 // Mount Admin APIs (/api/admin/...)
 app.use("/api/admin/users", adminUserRoutes);
 app.use("/api/admin/products", adminProductRoutes);
-app.use("/api/admin/categories", adminCategoryRoutes);
+app.use("/api/admin/category", adminCategoryRoutes);
 
 // Mount Client APIs (/api/client/...)
-app.use("/api/client/user", clientUserRoutes);
+app.use("/api/user", clientUserRoutes);
+app.use("/api/auth", auth);
+app.use("/api", getProduct)
 
 const startServer = async () => {
     try {
