@@ -20,3 +20,14 @@ export const middleware = async (req, res, next) => {
         });
     }
 }
+
+
+export const isAdmin = async (req, res, next) => {
+    if (user.role !== "admin") {
+        return res.status(403).json({
+            success: false,
+            message: "Access denied. Admin only."
+        });
+    }
+    next();
+}

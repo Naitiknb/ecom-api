@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
-import User from "../models/users.model.js";
+import User from "#models/users.model.js";
+
 
 
 export const getAllUsers = async (req, res) => {
@@ -19,7 +20,7 @@ export const getAllUsers = async (req, res) => {
     }
 }
 
-
+// get single user details 
 export const getUserById = async (req, res) => {
     try {
         const { id } = req.params
@@ -51,31 +52,6 @@ export const getUserById = async (req, res) => {
 
 }
 
-
-export const registerUser = async (req, res) => {
-    try {
-        const { name, email, password, phone } = req.body;
-        const hashedPassword = await bcrypt.hash(password, 12);
-        const user = await User.create({
-            name,
-            email,
-            password: hashedPassword,
-            phone,
-            role: "user",
-        });
-        res.status(201).json({
-            success: true,
-            message: "User created successfully",
-            data: { id: user._id, name: user.name, email: user.email, role: user.role },
-        })
-    } catch (error) {
-        res.status(400).json({
-            success: false,
-            message: error.message || "Failed to register user",
-        });
-    }
-}
-
 export const createAdmin = async (req, res) => {
     try {
         const { name, email, password, phone, status, age } = req.body;
@@ -105,7 +81,7 @@ export const createAdmin = async (req, res) => {
     }
 }
 
-
+//admin update user details 
 export const updateUser = async (req, res) => {
     try {
         const { id } = req.params
@@ -127,7 +103,7 @@ export const updateUser = async (req, res) => {
     }
 }
 
-
+// admin delete user 
 export const deleteUser = async (req, res) => {
     try {
 

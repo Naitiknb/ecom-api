@@ -1,8 +1,8 @@
 import express from "express";
-import connectDB from "./src/config/db.js"
-import userRoutes from "./src/routes/users.routes.js"
-import productRoutes from "./src/routes/product.routes.js"
-import categoryRoutes from "./src/routes/category.routes.js";
+import connectDB from "#config/db.js";
+import userRoutes from "#routes/admin/users.route.js";
+import productRoutes from "#routes/admin/product.routes.js";
+import categoryRoutes from "#routes/admin/category.routes.js";
 
 
 const app = express();

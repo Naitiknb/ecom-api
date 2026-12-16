@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import User from "../models/users.model";
+import User from "../../models/users.model";
 import jwt from "jsonwebtoken";
 
 
