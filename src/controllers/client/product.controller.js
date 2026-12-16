@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import Product from "#models/products.model.js"
 
-export const getProduct = async (req, res) => {
+export const getAllProduct = async (req, res) => {
     try {
         const product = await Product.find()
 

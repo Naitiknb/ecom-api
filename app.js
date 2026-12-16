@@ -12,8 +12,8 @@ import adminCategoryRoutes from "#routes/admin/category.routes.js";
 
 import clientUserRoutes from "#routes/client/users.route.js";
 import auth from "#routes/client/auth.route.js"
-import { getProduct } from "#controllers/client/product.controller.js";
-
+import  productRoutes  from "#routes/client/product.route.js";
+import categoryRoutes from "#routes/client/category.route.js";
 
 const app = express();
 app.use(express.json());
@@ -34,7 +34,8 @@ app.use("/api/admin/category", adminCategoryRoutes);
 // Mount Client APIs (/api/client/...)
 app.use("/api/user", clientUserRoutes);
 app.use("/api/auth", auth);
-app.use("/api", getProduct)
+app.use("/api", productRoutes)
+app.use("/api", categoryRoutes)
 
 const startServer = async () => {
     try {
