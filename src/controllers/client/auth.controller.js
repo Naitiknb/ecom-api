@@ -2,7 +2,18 @@ import mongoose from "mongoose";
 import User from "../../models/users.model.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import { rateLimit } from "express-rate-limit";
 
+
+export const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, 
+    limit: 5,
+    message: {
+        success: false,
+        message: "Too many login attempts from this IP, please try again after 15 minutes"
+    },
+    skipSuccessfulRequests: true
+});
 
 
 export const login = async (req, res) => {
@@ -43,6 +54,9 @@ export const login = async (req, res) => {
             sameSite: "strict",
             maxAge: 24 * 60 * 60 * 1000
         })
+
+
+
 
         return res.status(200).json({
             success: true,

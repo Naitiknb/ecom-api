@@ -16,6 +16,8 @@ import productRoutes from "#routes/client/product.route.js";
 import categoryRoutes from "#routes/client/category.route.js";
 import addressRoutes from "#routes/client/address.route.js"
 import orderRoutes from "#routes/client/order.route.js"
+import WishlistRoute from "#routes/client/whishlist.route.js";
+import reviewRoute from "#routes/client/review.route.js"
 
 const app = express();
 app.use(express.json());
@@ -40,6 +42,8 @@ app.use("/api", productRoutes)
 app.use("/api", categoryRoutes)
 app.use("/api/address", addressRoutes)
 app.use("/api/orders", orderRoutes)
+app.use("/api/whishlist", WishlistRoute)
+app.use("/api/review", reviewRoute)
 
 const startServer = async () => {
     try {

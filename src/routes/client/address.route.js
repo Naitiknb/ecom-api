@@ -1,5 +1,5 @@
 import e from "express";
-import { createAddress, deleteAddress, getAddress, updateAddress } from "#controllers/client/address.model.js";
+import { createAddress, deleteAddress, getAddress, updateAddress } from "#controllers/client/address.controller.js";
 import { middleware } from "../../../middleware.js"
 
 
