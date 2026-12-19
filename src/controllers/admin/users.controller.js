@@ -52,6 +52,9 @@ export const getUserById = async (req, res) => {
 
 }
 
+
+
+
 export const createAdmin = async (req, res) => {
     try {
         const { name, email, password, phone, status, age } = req.body;
